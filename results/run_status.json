@@ -1,0 +1,26 @@
+{
+  "team": "DOANVANHIEP",
+  "manifest_sha256": "7e8fe9a50474e0e63f46d1dcb1c13319594843771f51780542ccbd32a08da78d",
+  "manifest_frozen": "7e8fe9a50474e0e63f46d1dcb1c13319594843771f51780542ccbd32a08da78d",
+  "steps": {
+    "CP1 contracts": "ok",
+    "CP2 full chain": "ok",
+    "CP3 attribution": "ok",
+    "CP4 compare": "ok",
+    "CP5 readiness": "ok"
+  },
+  "code_sha256": {
+    "__init__.py": "0e1448b337600c1eb02bea2898aefdfcf32f60c56456be637cbe3d7e7446c919",
+    "attribution.py": "4b78cc335dd3e454099b32ecc6dcd85d8a3d43f6f3b269813b0f4530ba547700",
+    "compare.py": "d1e5b18dd06e546b1d1aaa24160e9ce97fb8328a98e278bc5bcf3af9341a9a2d",
+    "contracts.py": "8b0ac6bfda67ab4b35cf8da1543f6a98cc34264461c28cecf2f22b7496aafa3b",
+    "full_chain.py": "0fbf973c5eec4d5bf9c04529b91252c117cd8417f332f1402bce4ec58bd013a0",
+    "readiness.py": "d411e6848a0d6110efce95438c6b37b6cf006a482069087c05deff89c48ae04f",
+    "act.py": "ad38c9345729910e875e49454f7d0dcb8a9a4524475a9398b0d4f79219e944bd",
+    "decide.py": "c43d12b5d8459fa9a94866ba209c3afafc4a78dc971627bfe583adb611c459b4",
+    "knowledge.py": "68326bc49d5bd714eaf88ed6b860fd76c61865e2d5d56df01fdf736bc41574d9",
+    "memory.py": "e46c2900b91c924e5681c5c04c2aeb5e7d3d244e426f7cd864880270149b5280",
+    "receipt.py": "28db22c28fb8b4cb0ffc5d9403fe5630dfef6bc4e3b66e6280b96adf2791adcf",
+    "voice.py": "71ab9863ca00c84957bd00d49ff67bb5cfb66da8c937ea517c5ecd7fc1046f35"
+  }
+}

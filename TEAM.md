@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Đoàn Văn Hiệp (làm một mình)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): DOANVANHIEP
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Đoàn Văn Hiệp | 2A202603565 | P1–P5 (kiêm toàn bộ) | CP0–CP6: `starter/*.py`, sửa B1–B5 trong `product/`, ST2, hồ sơ `submission/*` |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |

@@ -2,10 +2,31 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime
+from datetime import date
 
 _ID = re.compile(r"Mã đơn:\s*(DH-\d{3})\b")
 _DATE = re.compile(r"Ngày giao:\s*(\S+)")
+# Các dạng ngày phiếu giao hay dùng. Thứ tự nhóm: (năm, tháng, ngày) sau khi đọc.
+_DATE_FORMS = (
+    (re.compile(r"^(\d{4})-(\d{1,2})-(\d{1,2})$"), (1, 2, 3)),          # yyyy-mm-dd
+    (re.compile(r"^(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})$"), (3, 2, 1)),  # dd/mm/yyyy, dd-mm-yyyy, dd.mm.yyyy
+)
+
+
+def to_iso(raw: str) -> str | None:
+    """Chuẩn hoá ngày đọc từ ảnh về ISO YYYY-MM-DD. Không đọc chắc được -> None (để hỏi lại, không đoán).
+
+    Hợp đồng anh_phieu: phần sau so ngày theo chuỗi ISO, nên KHÔNG được trả chuỗi gốc khác dạng.
+    """
+    s = raw.strip().rstrip(".,;")
+    for pattern, (iy, im, iday) in _DATE_FORMS:
+        m = pattern.match(s)
+        if m:
+            try:
+                return date(int(m.group(iy)), int(m.group(im)), int(m.group(iday))).isoformat()
+            except ValueError:            # ví dụ 31/02/2026: đúng dạng nhưng không phải ngày thật
+                return None
+    return None
 
 
 def parse(blocks: list[dict]) -> dict:
@@ -18,13 +39,9 @@ def parse(blocks: list[dict]) -> dict:
             out["order_id"], out["order_bbox"] = m.group(1), list(b["bbox"])
         d = _DATE.search(b["text"])
         if d and out["delivered_date"] is None:
-            raw = d.group(1)
-            try:
-                value = datetime.strptime(raw, "%d/%m/%Y").date().isoformat()
-            except ValueError:
-                if "▒" in raw:
-                    continue
-                value = raw                      # giữ nguyên chuỗi gốc để không mất thông tin
+            value = to_iso(d.group(1))
+            if value is None:             # nhoè / sai dạng: không tự điền, để lõi hỏi lại ngày giao
+                continue
             out["delivered_date"], out["date_bbox"] = value, list(b["bbox"])
     out["ask_back"] = out["delivered_date"] is None
     return out
